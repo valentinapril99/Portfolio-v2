@@ -1,3 +1,4 @@
+Warning: fs was declared with const; use let for reassignable variables.
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -2029,7 +2030,8 @@ document.querySelectorAll('.works').forEach(function(el,n){
   var vids=[].slice.call(document.querySelectorAll('.vs video[data-src]'));
   var manual = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
     (navigator.connection && navigator.connection.saveData);
-  if (manual || !vids.length) return;
+  if (manual) vids = vids.filter(function(v){ return v.closest('.vs--onboarding-solutions'); });
+  if (!vids.length) return;
   function tryBackup(v) {
     if (!v.closest('.vs--onboarding-cover') || v._backup) return false;
     v._backup = true;
