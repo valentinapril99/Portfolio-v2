@@ -2037,21 +2037,59 @@ document.querySelectorAll('.works').forEach(function(el,n){
     screen.classList.toggle('needs-play', show);
     screen.querySelector('.vs__play').hidden = !show;
   }
+  function tryBackup(v) {
+    if (!v.closest('.vs--onboarding-cover') || v._backup) return false;
+    v._backup = true;
+    v.src = 'https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/d6e2d82261e154b7ab808b589fe31d7eff7efd5a/cases/onboarding/video/welcome-sequence.mp4';
+    play(v);
+    return true;
+  }
+  function watchPlayback(v) {
+    if (!v.closest('.vs--onboarding-cover')) return;
+    clearTimeout(v._playWatchdog);
+    var before = v.currentTime;
+    v._playWatchdog = setTimeout(function(){
+      if (document.hidden || v._in === false || v.currentTime !== before) return;
+      if (v.readyState < 2 && tryBackup(v)) return;
+      v.closest('.vs').classList.remove('is-live');
+      showPlay(v, true);
+    }, 3500);
+  }
   function play(v) {
+    v.muted = true;
     if (!v.getAttribute('src')) {
       v.src = v.dataset.src;
       if (v.dataset.start) v.addEventListener('loadedmetadata', function(){ v.currentTime = +v.dataset.start; }, {once:true});
     }
-    v.play().catch(function(error){ if (error.name !== 'AbortError') showPlay(v, true); });
+    watchPlayback(v);
+    v.play().catch(function(error){
+      if (error.name === 'AbortError') return;
+      if (error.name === 'NotSupportedError' && tryBackup(v)) return;
+      showPlay(v, true);
+    });
   }
   var io=typeof IntersectionObserver !== 'undefined' && new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target;
     v._in=e.isIntersecting; if(v._in && (!manual || v._requested)) play(v); else v.pause(); }); },{rootMargin:'200px 0px'});
   vids.forEach(function(v){
     var screen=v.closest('.vs');
     v.addEventListener('playing',function(){ screen.classList.add('is-live'); showPlay(v, false); });
-    v.addEventListener('error',function(){ screen.classList.remove('is-live'); showPlay(v, true); });
+    v.addEventListener('waiting', function(){ watchPlayback(v); });
+    v.addEventListener('timeupdate', function(){
+      if (!v.paused && v.readyState >= 2 && v.currentTime > 0) {
+        screen.classList.add('is-live');
+        showPlay(v, false);
+      }
+    });
+    v.addEventListener('error',function(){
+      screen.classList.remove('is-live');
+      if (!tryBackup(v)) showPlay(v, true);
+    });
     var button = screen.querySelector('.vs__play');
-    if (button) button.addEventListener('click', function(){ v._requested = true; play(v); });
+    if (button) button.addEventListener('click', function(){
+      v._requested = true;
+      if (v.error) v.load();
+      play(v);
+    });
     if (manual) showPlay(v, true);
     if (io) io.observe(v);
     else if (!manual && button) play(v);
