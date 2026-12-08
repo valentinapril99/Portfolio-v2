@@ -449,6 +449,7 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
 .case__tag{padding:8px 24px;border-radius:24px;background:var(--btn-secondary);font:400 18px/28px var(--font-text);letter-spacing:.36px;color:var(--name)}
 .case__fig{margin:0;display:flex;flex-direction:column;gap:8px}
 .case__fig img,.case__photo{display:block;width:100%;height:auto;border-radius:48px}
+.case__fig img.case__mockup{background:var(--btn-secondary)}
 .case__fig figcaption{text-align:center;font:400 18px/28px var(--font-text);letter-spacing:.36px;color:var(--name)}
 .case__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .case__stat{display:flex;flex-direction:column;padding:24px;border-radius:24px;background:var(--btn-secondary)}
@@ -899,6 +900,10 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
 .lb__frame{display:none;width:100%;height:100%;border:0;background:transparent}
 .lb.lb--anim .lb__frame{display:block}
 .lb.lb--anim .lb__img{display:none}
+.lb--mockup .lb__stage{container-type:size}
+.lb--mockup .lb__stage>.lb__img{
+  width:min(100cqw,calc(100cqh * 1864 / 1114));height:auto;aspect-ratio:1864/1114;background:var(--btn-secondary);
+}
 .lb--loyalty .lb__stage{container-type:size}
 .lb--loyalty .lb__stage>.lb__img{display:none}
 .lb__loyalty{flex:none;width:min(100cqw,calc(100cqh * 1864 / 1114));aspect-ratio:1864/1114;transition:transform .2s ease}
@@ -1655,12 +1660,12 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
     </div>
     <div class="case__group">
       <h3 class="case__h3">Авторизация в 2 шага</h3>
-      <figure class="case__fig"><img src="cases/onboarding/auth.webp?v=4" width="1864" height="1114" alt="Вход в КуулКлевер и подтверждение номера последними четырьмя цифрами входящего звонка" loading="lazy"><figcaption>Сократили авторизацию</figcaption></figure>
+      <figure class="case__fig"><img class="case__mockup" src="cases/onboarding/auth.webp?v=5" width="1864" height="1114" alt="Вход в КуулКлевер и подтверждение номера последними четырьмя цифрами входящего звонка" loading="lazy"><figcaption>Сократили авторизацию</figcaption></figure>
       <p class="case__text">Раньше на вход уходило 6 кликов. Теперь основной путь — это Сбер ID: пара тапов, и человек внутри. Имя подтягивается из Сбер, Яндекс или VK ID, поэтому анкету заполнять не нужно. Вход по телефону остался как запасной вариант.</p>
       <div class="case__card"><h4 class="case__h4">Сбер ID и Яндекс ID — выгода для бизнеса</h4><p class="case__text">При входе по телефону компания платит за каждую SMS с кодом или звонок для подтверждения номера. Вход через ID обходится без них. Чем больше людей входит через ID, тем меньше компания тратит на подтверждение номеров.</p></div>
       <figure class="case__fig"><div class="loyalty-demo"><picture><source srcset="cases/onboarding/loyalty-demo-dark.webp" media="(prefers-color-scheme: dark)"><img src="cases/onboarding/loyalty-demo.webp" width="1864" height="1114" alt="Мокап телефона с заставкой выпуска карты лояльности КуулКлевер" loading="lazy"></picture><div class="loyalty-demo__screen" hidden><iframe title="Анимация выпуска карты лояльности" sandbox="allow-scripts" data-src="cases/anim/loyalty/index.html?embed=1"></iframe></div></div><figcaption>Получение карты лояльности</figcaption></figure>
       <p class="case__text">Сразу после входа гость видит свою карту с именем. Она разворачивается с лёгкой анимацией, телефон коротко вибрирует, звучит фирменный звук. Рядом кнопка «Добавить в Wallet». Это главный яркий момент первой сессии, раньше на его месте была формальная карточка.</p>
-      <figure class="case__fig"><img src="cases/onboarding/gate.webp?v=4" width="1864" height="1114" alt="Два экрана проверки возраста: «Подтвердите возраст» и «Возраст подтвержден»" loading="lazy"><figcaption>Гейт 18+</figcaption></figure>
+      <figure class="case__fig"><img class="case__mockup" src="cases/onboarding/gate.webp?v=5" width="1864" height="1114" alt="Два экрана проверки возраста: «Подтвердите возраст» и «Возраст подтвержден»" loading="lazy"><figcaption>Гейт 18+</figcaption></figure>
       <p class="case__text">В приложении есть раздел с алкоголем, поэтому после входа нужно подтвердить возраст. У конкурентов этот экран сухой и юридический: вопрос «Вам есть 18?» и две кнопки.</p>
       <p class="case__text">Механику мы оставили ту же, юридически ничего не меняется. Поменяли тон: экран говорит голосом эксперта и коротко рассказывает, как сеть отбирает напитки.</p>
       <div class="case__block"><h4 class="case__h4">Зачем?</h4><p class="case__text">Чтобы заинтересовать гостей на первом же экране и показать характер бренда там, где у всех пусто.</p></div>
@@ -1670,11 +1675,11 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
         <p class="case__text">На iOS системное окно с вопросом про уведомления можно показать один раз.</p>
         <p class="case__text">Если человек нажал «Нет», вернуть его почти невозможно. Поэтому перед системным окном мы показываем свою брендовую модалку. В ней коротко сказано, какую пользу дадут уведомления. Кнопки «Включить» и «Не сейчас» одного размера, отказ никак не наказывается.</p></div>
       <div class="case__block"><h4 class="case__h4">Точки входа</h4><p class="case__text">Выбрали там, где пользователю уже интересно:</p><ul class="ach"><li>При просмотре акций, когда он хочет не пропустить скидку.</li><li>В корзине, когда ему важно знать, где его заказ.</li><li>В каталоге, когда хочет узнать о поступлении товара.</li></ul></div>
-      <figure class="case__fig"><img src="cases/onboarding/push.webp?v=4" width="1864" height="1114" alt="Корзина, предложение включить уведомления и системный запрос разрешения iOS" loading="lazy"><figcaption>Запросы на пуши</figcaption></figure>
+      <figure class="case__fig"><img class="case__mockup" src="cases/onboarding/push.webp?v=5" width="1864" height="1114" alt="Корзина, предложение включить уведомления и системный запрос разрешения iOS" loading="lazy"><figcaption>Запросы на пуши</figcaption></figure>
     </div>
     <div class="case__group">
       <div class="case__block"><h3 class="case__h3">Уведомления и чат Клеверти</h3><p class="case__text">Раздел уведомлений раньше был списком служебных сообщений. Мы переделали его в формат чата. Сообщения приходят от фирменного персонажа бренда, как от знакомого, а не от системы.</p></div>
-      <figure class="case__fig"><img src="cases/onboarding/chat.webp?v=4" width="1864" height="1114" alt="Список уведомлений и два экрана беседы с помощником Клеверти" loading="lazy"><figcaption>Уведомления и чат Клеверти</figcaption></figure>
+      <figure class="case__fig"><img class="case__mockup" src="cases/onboarding/chat.webp?v=5" width="1864" height="1114" alt="Список уведомлений и два экрана беседы с помощником Клеверти" loading="lazy"><figcaption>Уведомления и чат Клеверти</figcaption></figure>
       <p class="case__text">В чат добавили раздел с ботом. Начиная с третьей сессии персонаж в коротком диалоге спрашивает имя, дату рождения и почту. После сбора данных, чтобы повысить вовлечённость и познакомить с брендом, Клеверти предлагает рассказать интересные факты о КуулКлевере.</p>
       <div class="case__block"><h4 class="case__h4">Почему не просим всё при регистрации?</h4><p class="case__text">Раньше пуши и личные данные просили при регистрации и сразу после входа. Мы от этого отказались по трём причинам:</p><ul class="ach"><li>Каждый лишний шаг в начале теряет часть людей. Новичок пришёл за едой, а не за анкетой.</li><li>Человек ещё не получил ничего полезного и не понимает, зачем делиться данными. В момент, когда польза понятна, он соглашается охотнее.</li><li>Системный запрос пушей одноразовый. Потратить его на первом экране значит часто потерять этого человека для уведомлений навсегда.</li></ul></div>
     </div>
@@ -2022,6 +2027,7 @@ document.querySelectorAll('.works').forEach(function(el,n){
     lb.classList.toggle('lb--anim',!!an); if(fr.getAttribute('src')!==src){ if(src) fr.src=src; else fr.removeAttribute('src'); }
     img.src=el.currentSrc||el.src; img.alt=el.alt; text.textContent=caption(el);
     showLoyalty(el.closest('.loyalty-demo'));
+    lb.classList.toggle('lb--mockup',el.classList.contains('case__mockup'));
     var aw=el.getAttribute('data-award'); award.hidden=!aw; awardText.textContent=aw||''; awardDesc.textContent=el.getAttribute('data-award-desc')||''; awardDesc.hidden=!awardDesc.textContent;
     count.textContent=list.length>1?(i+1)+' / '+list.length:'';
     prev.disabled=i===0; next.disabled=i===list.length-1;
@@ -2041,7 +2047,7 @@ document.querySelectorAll('.works').forEach(function(el,n){
     list=[].filter.call(page.querySelectorAll(SEL),function(x){return x.offsetParent!==null});
     show(list.indexOf(el)); lb.showModal(); document.body.style.overflow='hidden';
   });
-  lb.addEventListener('close',function(){document.body.style.overflow='';img.removeAttribute('src');lb.querySelector('.lb__frame').removeAttribute('src');lb.classList.remove('lb--anim');showLoyalty(null)});
+  lb.addEventListener('close',function(){document.body.style.overflow='';img.removeAttribute('src');lb.querySelector('.lb__frame').removeAttribute('src');lb.classList.remove('lb--anim','lb--mockup');showLoyalty(null)});
   lb.querySelector('.lb__close').addEventListener('click',function(){lb.close()});
   prev.addEventListener('click',function(){show(i-1)});
   window.addEventListener('message',function(e){ var fr=lb.querySelector('.lb__frame'); if(!lb.open||!fr||e.source!==fr.contentWindow||!e.data||e.data.pv!=='swipe') return; show(i+e.data.dir); });
