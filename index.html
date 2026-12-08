@@ -697,15 +697,26 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
 .loading-demo>picture,.loading-demo>picture>img{display:block;width:100%}
 .loading-demo__screen{
   position:absolute;top:5.7226%;left:var(--screen-left);width:24.2489%;height:88.3528%;
-  overflow:hidden;border-radius:3.8664cqw;pointer-events:none;
+  overflow:hidden;border-radius:3.8664cqw;clip-path:inset(0 round 3.8664cqw);pointer-events:none;
 }
 .loading-demo__screen video{display:block;width:100%;height:100%;object-fit:cover}
-.loading-demo__screen::after{
-  content:"";position:absolute;left:0;right:.155%;bottom:.022%;height:31.46%;
-  background:linear-gradient(180deg,var(--screen-tint-start),var(--screen-tint));
-  -webkit-backdrop-filter:blur(calc(var(--screen-blur) * 100cqw / 932));
-  backdrop-filter:blur(calc(var(--screen-blur) * 100cqw / 932));
+.loading-demo__screen::after,.loading-demo__blur{
+  position:absolute;left:0;right:.155%;bottom:.022%;height:31.46%;
 }
+.loading-demo__screen::after{
+  content:"";
+  background:linear-gradient(180deg,var(--screen-tint-start),var(--screen-tint));
+}
+/* Feather each successive blur into the bottom of the phone screen. */
+.loading-demo__blur{
+  -webkit-mask-image:linear-gradient(180deg,transparent var(--blur-start),#000 var(--blur-end));
+  mask-image:linear-gradient(180deg,transparent var(--blur-start),#000 var(--blur-end));
+  -webkit-backdrop-filter:blur(calc(var(--screen-blur) * var(--blur-strength) * 100cqw / 932));
+  backdrop-filter:blur(calc(var(--screen-blur) * var(--blur-strength) * 100cqw / 932));
+}
+.loading-demo__blur--soft{--blur-start:0%;--blur-end:42%;--blur-strength:.25}
+.loading-demo__blur--medium{--blur-start:20%;--blur-end:72%;--blur-strength:.55}
+.loading-demo__blur--strong{--blur-start:46%;--blur-end:100%;--blur-strength:1}
 .loading-demo::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:url(cases/onboarding/loading-demo-ui.webp) center/100% 100% no-repeat;
@@ -1492,7 +1503,7 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
         <p class="case__lead">Как мы увеличили число пользователей, проходящих онбординг, а заодно повысили конверсию на пуши и обновили раздел уведомлений.</p>
       </div>
     </div>
-    <figure class="case__fig"><div class="vshot"><picture><source srcset="cases/onboarding/solutions-dark.webp?v=2" media="(prefers-color-scheme: dark)"><img src="cases/onboarding/solutions.webp?v=2" width="1864" height="1114" alt="Три экрана КуулКлевер: вход, приветствие «Ничего лишнего. Только настоящее мясо» и чат с Клеверти"></picture><div class="loading-demo__screen solutions-demo__screen" aria-hidden="true" style="--screen-left:37.8562%;--screen-tint:#7a6451;--screen-tint-start:rgba(122,100,81,0);--screen-blur:5.458"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/video/welcome-meat.jpg"><source src="cases/onboarding/video/meat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/566a0931cbe8caa8c03c5e360709ed81880cb370/cases/onboarding/video/meat-montage.mp4" type="video/mp4"></video><span class="solutions-demo__ui"></span></div></div><figcaption>Основные решения</figcaption></figure>
+    <figure class="case__fig"><div class="vshot"><picture><source srcset="cases/onboarding/solutions-dark.webp?v=2" media="(prefers-color-scheme: dark)"><img src="cases/onboarding/solutions.webp?v=2" width="1864" height="1114" alt="Три экрана КуулКлевер: вход, приветствие «Ничего лишнего. Только настоящее мясо» и чат с Клеверти"></picture><div class="loading-demo__screen solutions-demo__screen" aria-hidden="true" style="--screen-left:37.8562%;--screen-tint:#7a6451;--screen-tint-start:rgba(122,100,81,0);--screen-blur:5.458"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/video/welcome-meat.jpg"><source src="cases/onboarding/video/meat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/566a0931cbe8caa8c03c5e360709ed81880cb370/cases/onboarding/video/meat-montage.mp4" type="video/mp4"></video><span class="loading-demo__blur loading-demo__blur--soft"></span><span class="loading-demo__blur loading-demo__blur--medium"></span><span class="loading-demo__blur loading-demo__blur--strong"></span><span class="solutions-demo__ui"></span></div></div><figcaption>Основные решения</figcaption></figure>
   </div>
 
   <div class="case__sec" id="ob-context">
@@ -1615,7 +1626,7 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
     <h2 class="p-title">Продуктовые решения</h2>
     <div class="case__group">
       <h3 class="case__h3">Загрузка приложения</h3>
-      <figure class="case__fig"><div class="loading-demo"><picture><source srcset="cases/onboarding/loading-demo-dark.webp?v=2" media="(prefers-color-scheme: dark)"><img src="cases/onboarding/loading-demo.webp?v=2" width="1864" height="1114" alt="Три экрана загрузки: мясо, салат и бокал вина" loading="lazy"></picture><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:9.0632%;--screen-tint:#7a6451;--screen-tint-start:rgba(122,100,81,0);--screen-blur:5.458"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-meat.webp"><source src="cases/onboarding/video/meat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/566a0931cbe8caa8c03c5e360709ed81880cb370/cases/onboarding/video/meat-montage.mp4" type="video/mp4"></video></div><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:37.8571%;--screen-tint:#f5e1cd;--screen-tint-start:rgba(99,77,53,0);--screen-blur:9.009"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-salat.webp"><source src="cases/onboarding/video/salat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/main/cases/onboarding/video/salat-montage.mp4" type="video/mp4"></video></div><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:66.6510%;--screen-tint:#f2c8bc;--screen-tint-start:rgba(170,82,72,0);--screen-blur:9.009"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-bokal.webp"><source src="cases/onboarding/video/bokal-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/main/cases/onboarding/video/bokal-montage.mp4" type="video/mp4"></video></div></div><figcaption>Загрузка приложения</figcaption></figure>
+      <figure class="case__fig"><div class="loading-demo"><picture><source srcset="cases/onboarding/loading-demo-dark.webp?v=3" media="(prefers-color-scheme: dark)"><img src="cases/onboarding/loading-demo.webp?v=3" width="1864" height="1114" alt="Три экрана загрузки: мясо, салат и бокал вина" loading="lazy"></picture><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:9.0632%;--screen-tint:#7a6451;--screen-tint-start:rgba(122,100,81,0);--screen-blur:5.458"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-meat.webp"><source src="cases/onboarding/video/meat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/566a0931cbe8caa8c03c5e360709ed81880cb370/cases/onboarding/video/meat-montage.mp4" type="video/mp4"></video><span class="loading-demo__blur loading-demo__blur--soft"></span><span class="loading-demo__blur loading-demo__blur--medium"></span><span class="loading-demo__blur loading-demo__blur--strong"></span></div><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:37.8571%;--screen-tint:#f5e1cd;--screen-tint-start:rgba(99,77,53,0);--screen-blur:9.009"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-salat.webp"><source src="cases/onboarding/video/salat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/main/cases/onboarding/video/salat-montage.mp4" type="video/mp4"></video><span class="loading-demo__blur loading-demo__blur--soft"></span><span class="loading-demo__blur loading-demo__blur--medium"></span><span class="loading-demo__blur loading-demo__blur--strong"></span></div><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:66.6510%;--screen-tint:#f2c8bc;--screen-tint-start:rgba(170,82,72,0);--screen-blur:9.009"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-bokal.webp"><source src="cases/onboarding/video/bokal-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/main/cases/onboarding/video/bokal-montage.mp4" type="video/mp4"></video><span class="loading-demo__blur loading-demo__blur--soft"></span><span class="loading-demo__blur loading-demo__blur--medium"></span><span class="loading-demo__blur loading-demo__blur--strong"></span></div></div><figcaption>Загрузка приложения</figcaption></figure>
       <p class="case__text">Пока приложение грузится, человек всё равно смотрит на экран. Я решила использовать эти секунды. На заставке идут кадры с производства и один короткий проверяемый факт о продукте, например о том, как контролируют качество. Потом появляется короткое обещание бренда.</p>
       <p class="case__text">Факты меняются от запуска к запуску, и каждый проверяют технологи. Заставка живёт ровно столько, сколько идёт загрузка. Знакомство теперь можно пропустить кнопкой «Пропустить», она есть всегда.</p>
       <div class="case__block"><h4 class="case__h4">Зачем?</h4><p class="case__text">Чтобы показать, чем сеть отличается от других, не добавив ни одного нового экрана.</p></div>
