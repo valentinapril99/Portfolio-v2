@@ -693,6 +693,17 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
   position:absolute;inset:0;z-index:1;pointer-events:none;
   background:url(cases/onboarding/solutions-welcome-ui.webp?v=2) center/100% 100% no-repeat;
 }
+.loyalty-demo{position:relative;container-type:inline-size}
+.loyalty-demo>picture,.loyalty-demo>picture>img{display:block;width:100%}
+.loyalty-demo__screen{
+  position:absolute;left:37.8543%;top:5.7226%;width:24.2489%;height:88.3528%;
+  overflow:hidden;border-radius:3.8664cqw;clip-path:inset(0 round 3.8664cqw);
+}
+.loyalty-demo__screen iframe{display:block;border:0;width:100%;height:100%}
+.loyalty-demo__screen::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url(cases/onboarding/loyalty-demo-ui.webp) center/100% 100% no-repeat;
+}
 .loading-demo{position:relative;container-type:inline-size}
 .loading-demo>picture,.loading-demo>picture>img{display:block;width:100%}
 .loading-demo__screen{
@@ -1641,7 +1652,7 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
       <figure class="case__fig"><img src="cases/onboarding/auth.webp?v=4" width="1864" height="1114" alt="Вход в КуулКлевер и подтверждение номера последними четырьмя цифрами входящего звонка" loading="lazy"><figcaption>Сократили авторизацию</figcaption></figure>
       <p class="case__text">Раньше на вход уходило 6 кликов. Теперь основной путь — это Сбер ID: пара тапов, и человек внутри. Имя подтягивается из Сбер, Яндекс или VK ID, поэтому анкету заполнять не нужно. Вход по телефону остался как запасной вариант.</p>
       <div class="case__card"><h4 class="case__h4">Сбер ID и Яндекс ID — выгода для бизнеса</h4><p class="case__text">При входе по телефону компания платит за каждую SMS с кодом или звонок для подтверждения номера. Вход через ID обходится без них. Чем больше людей входит через ID, тем меньше компания тратит на подтверждение номеров.</p></div>
-      <figure class="case__fig"><div class="hscroll" tabindex="0" role="region" aria-label="Получение карты лояльности: 4 экрана, прокрутите вбок"><figure class="hscroll__item"><img src="cases/onboarding/card-1.webp?v=3" width="371" height="765" alt="Заставка с логотипом КуулКлевер" loading="lazy" draggable="false"><figcaption>Заставка</figcaption></figure><figure class="hscroll__item"><img src="cases/onboarding/card-2.webp?v=3" width="371" height="765" alt="Экран «Собираем карту…»" loading="lazy" draggable="false"><figcaption>Сборка карты</figcaption></figure><figure class="hscroll__item"><img src="cases/onboarding/card-3.webp?v=3" width="371" height="765" alt="Шторка «Как вас зовут?» с полем имени" loading="lazy" draggable="false"><figcaption>Ввод имени</figcaption></figure><figure class="hscroll__item"><img src="cases/onboarding/card-4.webp?v=3" width="371" height="765" alt="Готовая карта и преимущества клуба" loading="lazy" draggable="false"><figcaption>Готовая карта</figcaption></figure></div><figcaption>Получение карты лояльности</figcaption></figure>
+      <figure class="case__fig"><div class="loyalty-demo"><picture><source srcset="cases/onboarding/loyalty-demo-dark.webp" media="(prefers-color-scheme: dark)"><img src="cases/onboarding/loyalty-demo.webp" width="1864" height="1114" alt="Мокап телефона с заставкой выпуска карты лояльности КуулКлевер" loading="lazy"></picture><div class="loyalty-demo__screen" hidden><iframe title="Анимация выпуска карты лояльности" sandbox="allow-scripts" data-src="cases/anim/loyalty/index.html?embed=1"></iframe></div></div><figcaption>Получение карты лояльности</figcaption></figure>
       <p class="case__text">Сразу после входа гость видит свою карту с именем. Она разворачивается с лёгкой анимацией, телефон коротко вибрирует, звучит фирменный звук. Рядом кнопка «Добавить в Wallet». Это главный яркий момент первой сессии, раньше на его месте была формальная карточка.</p>
       <figure class="case__fig"><img src="cases/onboarding/gate.webp?v=4" width="1864" height="1114" alt="Два экрана проверки возраста: «Подтвердите возраст» и «Возраст подтвержден»" loading="lazy"><figcaption>Гейт 18+</figcaption></figure>
       <p class="case__text">В приложении есть раздел с алкоголем, поэтому после входа нужно подтвердить возраст. У конкурентов этот экран сухой и юридический: вопрос «Вам есть 18?» и две кнопки.</p>
@@ -2052,6 +2063,30 @@ document.querySelectorAll('.works').forEach(function(el,n){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); requestAnimationFrame(function(){ requestAnimationFrame(function(){ e.target.classList.remove('is-wait'); }); }); } }); },{threshold:.35});
   f.forEach(function(el){ el.classList.add('is-wait'); io.observe(el); });
+})();
+/* Mount the loyalty animation when the mockup enters the viewport. */
+(function(){
+  var demo = document.querySelector('.loyalty-demo');
+  if (!demo || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var screen = demo.querySelector('.loyalty-demo__screen');
+  var frame = screen.querySelector('iframe');
+  var inView = false;
+  function update(){
+    if (!frame.hasAttribute('src')) return;
+    frame.contentWindow.postMessage(inView && !document.hidden ? 'loyalty:play' : 'loyalty:pause', '*');
+  }
+  frame.addEventListener('load', function(){
+    if (!frame.hasAttribute('src')) return;
+    screen.hidden = false;
+    update();
+  });
+  var observer = new IntersectionObserver(function(entries){
+    inView = entries[0].isIntersecting;
+    if (inView && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
+    update();
+  }, {threshold:.2});
+  observer.observe(demo);
+  document.addEventListener('visibilitychange', update);
 })();
 /* The case opens by switching visible sections on hash navigation. */
 (function(){
