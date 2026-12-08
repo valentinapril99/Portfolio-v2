@@ -689,13 +689,9 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
     linear-gradient(180deg,transparent 68.5%,#7a6451);
 }
 .vshot:has(.vs--onboarding-cover).pmedia{aspect-ratio:6000/3592}
-.vs--onboarding-solutions{
-  left:37.8562%;top:5.7226%;width:24.2489%;height:88.3528%;
-  border-radius:3.8664cqw;opacity:1;
-}
-.vs--onboarding-solutions::after{
-  background-image:url(cases/onboarding/solutions-welcome-ui.webp),
-    linear-gradient(180deg,transparent 68.54%,#7a6451);
+.solutions-demo__ui{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:url(cases/onboarding/solutions-welcome-ui.webp) center/100% 100% no-repeat;
 }
 .loading-demo{position:relative;container-type:inline-size}
 .loading-demo>picture,.loading-demo>picture>img{display:block;width:100%}
@@ -705,15 +701,17 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
 }
 .loading-demo__screen video{display:block;width:100%;height:100%;object-fit:cover}
 .loading-demo__screen::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 68.54%,var(--screen-tint));
+  content:"";position:absolute;left:0;right:.155%;bottom:.022%;height:31.46%;
+  background:linear-gradient(180deg,var(--screen-tint-start),var(--screen-tint));
+  -webkit-backdrop-filter:blur(calc(var(--screen-blur) * 100cqw / 932));
+  backdrop-filter:blur(calc(var(--screen-blur) * 100cqw / 932));
 }
 .loading-demo::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:url(cases/onboarding/loading-demo-ui.webp) center/100% 100% no-repeat;
 }
-.vs--onboarding-cover:not(.vs--onboarding-solutions):not(.is-live) .vs__bg,
-.vs--onboarding-cover:not(.vs--onboarding-solutions):not(.is-live)::after{visibility:hidden}
+.vs--onboarding-cover:not(.is-live) .vs__bg,
+.vs--onboarding-cover:not(.is-live)::after{visibility:hidden}
 
 .vshot__in{position:relative;width:100%;height:100%;transition:transform .3s ease}
 .vshot__in>img{display:block;width:100%;height:100%;object-fit:cover}
@@ -1494,7 +1492,7 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
         <p class="case__lead">Как мы увеличили число пользователей, проходящих онбординг, а заодно повысили конверсию на пуши и обновили раздел уведомлений.</p>
       </div>
     </div>
-    <figure class="case__fig"><div class="vshot"><picture><source srcset="cases/onboarding/solutions-dark.webp?v=2" media="(prefers-color-scheme: dark)"><img src="cases/onboarding/solutions.webp?v=2" width="1864" height="1114" alt="Три экрана КуулКлевер: вход, приветствие «Ничего лишнего. Только настоящее мясо» и чат с Клеверти"></picture><div class="vs vs--onboarding-cover vs--onboarding-solutions" aria-hidden="true"><video class="vs__bg" aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="cases/onboarding/video/welcome-meat.jpg"><source src="cases/onboarding/video/meat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/566a0931cbe8caa8c03c5e360709ed81880cb370/cases/onboarding/video/meat-montage.mp4" type="video/mp4"></video></div></div><figcaption>Основные решения</figcaption></figure>
+    <figure class="case__fig"><div class="vshot"><picture><source srcset="cases/onboarding/solutions-dark.webp?v=2" media="(prefers-color-scheme: dark)"><img src="cases/onboarding/solutions.webp?v=2" width="1864" height="1114" alt="Три экрана КуулКлевер: вход, приветствие «Ничего лишнего. Только настоящее мясо» и чат с Клеверти"></picture><div class="loading-demo__screen solutions-demo__screen" aria-hidden="true" style="--screen-left:37.8562%;--screen-tint:#7a6451;--screen-tint-start:rgba(122,100,81,0);--screen-blur:5.458"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/video/welcome-meat.jpg"><source src="cases/onboarding/video/meat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/566a0931cbe8caa8c03c5e360709ed81880cb370/cases/onboarding/video/meat-montage.mp4" type="video/mp4"></video><span class="solutions-demo__ui"></span></div></div><figcaption>Основные решения</figcaption></figure>
   </div>
 
   <div class="case__sec" id="ob-context">
@@ -1617,7 +1615,7 @@ button.pblock__a{border:0;padding:0;margin:0;background:none;cursor:pointer}
     <h2 class="p-title">Продуктовые решения</h2>
     <div class="case__group">
       <h3 class="case__h3">Загрузка приложения</h3>
-      <figure class="case__fig"><div class="loading-demo"><picture><source srcset="cases/onboarding/loading-demo-dark.webp" media="(prefers-color-scheme: dark)"><img src="cases/onboarding/loading-demo.webp" width="1864" height="1114" alt="Три экрана загрузки: мясо, салат и бокал вина" loading="lazy"></picture><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:9.0632%;--screen-tint:#7a6451"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-meat.webp"><source src="cases/onboarding/video/meat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/566a0931cbe8caa8c03c5e360709ed81880cb370/cases/onboarding/video/meat-montage.mp4" type="video/mp4"></video></div><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:37.8571%;--screen-tint:#f5e1cd"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-salat.webp"><source src="cases/onboarding/video/salat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/main/cases/onboarding/video/salat-montage.mp4" type="video/mp4"></video></div><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:66.6510%;--screen-tint:#f2c8bc"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-bokal.webp"><source src="cases/onboarding/video/bokal-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/main/cases/onboarding/video/bokal-montage.mp4" type="video/mp4"></video></div></div><figcaption>Загрузка приложения</figcaption></figure>
+      <figure class="case__fig"><div class="loading-demo"><picture><source srcset="cases/onboarding/loading-demo-dark.webp?v=2" media="(prefers-color-scheme: dark)"><img src="cases/onboarding/loading-demo.webp?v=2" width="1864" height="1114" alt="Три экрана загрузки: мясо, салат и бокал вина" loading="lazy"></picture><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:9.0632%;--screen-tint:#7a6451;--screen-tint-start:rgba(122,100,81,0);--screen-blur:5.458"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-meat.webp"><source src="cases/onboarding/video/meat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/566a0931cbe8caa8c03c5e360709ed81880cb370/cases/onboarding/video/meat-montage.mp4" type="video/mp4"></video></div><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:37.8571%;--screen-tint:#f5e1cd;--screen-tint-start:rgba(99,77,53,0);--screen-blur:9.009"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-salat.webp"><source src="cases/onboarding/video/salat-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/main/cases/onboarding/video/salat-montage.mp4" type="video/mp4"></video></div><div class="loading-demo__screen" aria-hidden="true" style="--screen-left:66.6510%;--screen-tint:#f2c8bc;--screen-tint-start:rgba(170,82,72,0);--screen-blur:9.009"><video autoplay muted loop playsinline preload="auto" poster="cases/onboarding/loading-demo-bokal.webp"><source src="cases/onboarding/video/bokal-montage.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/valentinapril99/Portfolio-v2/main/cases/onboarding/video/bokal-montage.mp4" type="video/mp4"></video></div></div><figcaption>Загрузка приложения</figcaption></figure>
       <p class="case__text">Пока приложение грузится, человек всё равно смотрит на экран. Я решила использовать эти секунды. На заставке идут кадры с производства и один короткий проверяемый факт о продукте, например о том, как контролируют качество. Потом появляется короткое обещание бренда.</p>
       <p class="case__text">Факты меняются от запуска к запуску, и каждый проверяют технологи. Заставка живёт ровно столько, сколько идёт загрузка. Знакомство теперь можно пропустить кнопкой «Пропустить», она есть всегда.</p>
       <div class="case__block"><h4 class="case__h4">Зачем?</h4><p class="case__text">Чтобы показать, чем сеть отличается от других, не добавив ни одного нового экрана.</p></div>
@@ -2038,6 +2036,32 @@ document.querySelectorAll('.works').forEach(function(el,n){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); requestAnimationFrame(function(){ requestAnimationFrame(function(){ e.target.classList.remove('is-wait'); }); }); } }); },{threshold:.35});
   f.forEach(function(el){ el.classList.add('is-wait'); io.observe(el); });
+})();
+/* The case opens by switching visible sections on hash navigation. */
+(function(){
+  var clips = [].slice.call(document.querySelectorAll('.loading-demo__screen video'));
+  if (!clips.length || !('IntersectionObserver' in window)) return;
+  function resume(clip){
+    if (clip.paused && !document.hidden) {
+      clip.muted = true;
+      clip.play().catch(function(){});
+    }
+  }
+  var visible = new Set();
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var clip = entry.target;
+      if (entry.isIntersecting) {
+        visible.add(clip);
+        resume(clip);
+      } else {
+        visible.delete(clip);
+      }
+    });
+  });
+  clips.forEach(function(clip){ observer.observe(clip); });
+  window.addEventListener('pageshow', function(){ visible.forEach(resume); });
+  document.addEventListener('visibilitychange', function(){ visible.forEach(resume); });
 })();
 /* Видео внутри макетов (HTML-экраны поверх фото-заглушки): грузятся у экрана, играют, пока видны; экран появляется, только когда видео заиграло */
 (function(){
